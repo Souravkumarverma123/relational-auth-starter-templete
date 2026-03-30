@@ -1,15 +1,19 @@
-import express from "express";
-import type {Express} from "express"
+import express from 'express'
+import type { Express } from 'express'
 
-export function createApplication():Express {
+
+export function createApplication(): Express {
     const app = express()
 
-    // middlewares
+    // Middlewares
+   
+    // Routes
+    app.get('/', (req, res) => {
+        return res.json({ message: 'Welcome to ChaiCode Auth Service' })
+    })
 
-    // routes
 
 
-    // controller
 
     return app
 }

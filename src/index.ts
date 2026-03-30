@@ -1,16 +1,17 @@
-import http from "node:http";
+import {createServer} from "node:http";
+import {createApplication} from './app'
 
 async function main() {
-  const server = http.createServer();
-  const PORT: number = 8000;
-
   try {
+    const server = createServer(createApplication());
+    const PORT: number = 8000;
+
     server.listen(PORT, () => {
-        console.log(`server is running port: ${PORT}`);
-    })
+      console.log(`server is running at port: ${PORT}`);
+    });
   } catch (error) {
-    console.log(`Errors occurs while running the http server`);
+    console.log(`failed to run the http server , some error occured`);
     throw error;
   }
 }
-main()
+main();
