@@ -3,10 +3,10 @@ import { pgTable, uuid, varchar, boolean, text, timestamp} from "drizzle-orm/pg-
 
 
 
-export const userTable = pgTable('users', {
+export const usersTable = pgTable('users', {
    id: uuid('id').primaryKey().defaultRandom(),
-   fullName: varchar('full_name', {length: 45}).notNull(),
-   lastName: varchar('last_name', {length: 45}).notNull(),
+   firstName: varchar('full_name', {length: 45}).notNull(),
+   lastName: varchar('last_name', {length: 45}),
    email: varchar('email', {length: 322}).notNull().unique(),
    emailVerified: boolean('email_verified').default(false).notNull(),
    password: varchar('password', {length: 66}),
