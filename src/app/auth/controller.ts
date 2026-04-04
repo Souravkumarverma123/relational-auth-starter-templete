@@ -4,6 +4,7 @@ import { usersTable } from "../../db/schema";
 import { db } from "../../db";
 import { eq } from "drizzle-orm";
 import { createHmac, randomBytes } from "node:crypto";
+import { createUserToken } from "./utils/token";
 
 
 class AuthenticationController {
@@ -68,9 +69,9 @@ class AuthenticationController {
 
     if(user.password !== hash) return res.status(400).json("user email or password is incorrect")
 
-    // token banao 
-
-    return res.json({message: 'signin has been done successffully ', data: {token: 1}})
+    // token banao
+    const token = createUserToken({id: user.id})
+    return res.json({message: 'signin has been done successffully ', data: {token }})
    
   }
 }
