@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
-import { signUpPayloadModel } from "./model";
+import { signUpPayloadModel, signInPayloadModel } from "./model";
 import { usersTable } from "../../db/schema";
 import { db } from "../../db";
 import { eq } from "drizzle-orm";
 import { createHmac, randomBytes } from "node:crypto";
+
 
 class AuthenticationController {
   public async handlesignUp(req: Request, res: Response) {
@@ -46,6 +47,31 @@ class AuthenticationController {
       .returning({ id: usersTable.id });
 
     return res.json({message: 'user has been created successfully', data: {id: result?.id}})
+  }
+
+  public async handlesignIn(req: Request, res: Response){
+   const validationResult =  await signInPayloadModel.safeParseAsync(req.body)
+
+   if(validationResult.error) return res.status(400).json({
+    message: "body validation failed",
+    error: validationResult.error.issues
+   })
+
+   const {email, password} = validationResult.data
+
+   const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email))
+
+   if(!user) return res.status(404).json({message: `user with the emailId ${email} does not exists `})
+
+    const salt = user.salt!
+    const hash = createHmac('sha256', salt).update(password).digest('hex')
+
+    if(user.password !== hash) return res.status(400).json("user email or password is incorrect")
+
+    // token banao 
+
+    return res.json({message: 'signin has been done successffully ', data: {token: 1}})
+   
   }
 }
 
