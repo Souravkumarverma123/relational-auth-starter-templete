@@ -1,7 +1,7 @@
 import JWT from "jsonwebtoken"
 import { env } from 'node:process';
 
- interface userTokenPayload {
+ export interface userTokenPayload {
     id: string
  }
 

@@ -8,6 +8,13 @@
       "when": 1774860896067,
       "tag": "0000_next_red_ghost",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1775396435244,
+      "tag": "0001_dapper_morph",
+      "breakpoints": true
     }
   ]
 }
